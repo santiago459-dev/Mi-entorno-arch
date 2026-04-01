@@ -1,0 +1,12 @@
+#!/bin/bash
+# Archivo: ~/.local/bin/powermenu.sh
+
+chosen=$(echo -e " Bloquear\n Suspender\n Reiniciar\n Apagar" | wofi --show dmenu --prompt "Power Menu:")
+
+case "$chosen" in
+  " Bloquear") hyprlock ;;
+  " Suspender") systemctl suspend ;;
+  " Reiniciar") systemctl reboot ;;
+  " Apagar") systemctl poweroff ;;
+esac
+

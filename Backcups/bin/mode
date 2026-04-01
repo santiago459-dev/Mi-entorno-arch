@@ -1,0 +1,28 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+  echo "Uso: mode [performance|balance|saving]"
+  exit 1
+fi
+
+change_mode() {
+  local mode=$1
+  echo "Cambiando la GPU a modo: $mode"
+  sudo nvidia-settings -a "[gpu:0]/GPUPowerMizerMode=$2"
+}
+
+case "$1" in
+performance)
+  change_mode "Performance" 1
+  ;;
+balance)
+  change_mode "Balance" 2
+  ;;
+saving)
+  change_mode "Saving" 3
+  ;;
+*)
+  echo "Opción inválida. Usa: mode [performance|balance|saving]"
+  exit 1
+  ;;
+esac

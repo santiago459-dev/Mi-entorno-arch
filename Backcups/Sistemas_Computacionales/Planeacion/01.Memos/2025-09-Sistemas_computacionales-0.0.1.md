@@ -1,0 +1,47 @@
+# Decision
+
+Estudiar sistemas computacionales que engloba **Arquitectura de computadoras** y **Sistemas operativos**, para
+comprender sistemas de bajo nivel y arquitecturas.
+
+# Contexto
+
+Necito aprender sistemas computacioneles dado, a que:
+
+1. Me ayudara a comprender la arquitectura de computadores, como cpu > ALU, CU, Registros, Nucleos, etc..
+
+2. Me ayudara a comprendre como los sistemas operativos se conectan con la "vista" del usurio, cuales son
+   los protocolos, que abstracciones hay para facilitar la tarea de programadores, que hacen a bajo nivel,
+   etc..,
+
+Este conocimiento me ayudara tanto a nivel personal, emprendimientos y universidad:
+
+1. **Nivel personal**: Podre hacer proyecto, aplicando electronica digital, creando cpu desde cero, simplemente
+   conociendo compnentes basicos y sabiendo lo que hace cada de la cpu aplicarlo y en este tiempo logrando
+   desarrollar logica, tanto de electronica como de programacion. **Asi como inpiracion del video del youtuber**:
+   [Linkfy - He creado una CPU de 8 bits ¡Corre su propio juego!](https://www.youtube.com/watch?v=wU4NfEzb_SE)
+
+2. **Emprendimientos**: Podre conocer mejor el hardware, programar desde cero un sistema (facilitando el
+   codigo a mas alto nivel con abstracciones de OS) y multiples cosas mas que me ayudaran a facilitar el
+   proceso de emprender
+
+3. **Universidad**: Me aligerar la carga y podre aprovechar esos tiempos con proyectos personales, trabajo,
+   emprender, etc...
+
+- **Objetivo**: Crar una **CPU** de (4, 8 y 16bits) junto a otros componentes para armar mi sistema computacional
+  ayudandome: `Nand2tetris`, foros, IA, etc...
+
+# Datos
+
+- **¿Cuanto tiempo le invertire semanalmente?**: **3 veces** a la samena con bloques de **20-30min**
+
+- **¿Que se hasta la fecha?**: Tengo conocimiento basica de como funciona un `OS` y cuales son los compoentes
+  de algunos componentes de un pc, asi que me facilitar mi aprendizaje.
+
+- **¿Que recursos tengo para aprender?**: Aunque el libro como tal se basa en **electronica digital**, toca temas
+  como componentes de una pc (cpu, ram, firmwares etc...) y como es el proceso de progarmarlos (ASM), etc..
+  el cual el libro es `Nand2Tetris`, junto a esto, hay sin fin de `foros` en internete de los niveles de
+  **Abstracion de un sistema operativo** y **Arquitectura de computadores (cpu, gpu, ram, etc...)**
+
+
+
+  

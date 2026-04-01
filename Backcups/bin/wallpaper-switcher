@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+CONFIG="$HOME/.config/wofi/config"
+STYLE="$HOME/.config/wofi/style.css"
+COLORS="$HOME/.config/wofi/colors"
+
+DIR="$HOME/Pictures/wallpapers"
+
+# Obtiene solo archivos de imagen (jpg, png, jpeg, etc)
+mapfile -t PICS < <(find "$DIR" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort)
+
+# Si no hay imágenes, salir
+[[ ${#PICS[@]} -eq 0 ]] && echo "No hay wallpapers en $DIR" && exit 1
+
+# Wallpaper aleatorio
+RANDOMPIC="${PICS[RANDOM % ${#PICS[@]}]}"
+
+# Wofi configuración
+wofi_command="wofi --show dmenu \
+  --prompt 'Choose wallpaper:' \
+  --conf ${CONFIG} --style ${STYLE} --color ${COLORS} \
+  --width=300 --height=400 \
+  --cache-file=/dev/null \
+  --hide-scroll --no-actions \
+  --define=matching=fuzzy"
+
+# Generar menú dinámico
+menu() {
+  for pic in "${PICS[@]}"; do
+    name=$(basename "$pic")
+    echo "$name"
+  done
+  echo "random"
+}
+
+# Asegura que el daemon de swww esté corriendo
+swww query &>/dev/null || swww-daemon &>/dev/null
+
+# Matar swaybg si está activo (por compatibilidad)
+if pidof swaybg &>/dev/null; then
+  pkill swaybg
+fi
+
+# Función principal
+main() {
+  choice=$(menu | ${wofi_command})
+
+  if [[ -z "$choice" ]]; then
+    exit 0
+  fi
+
+  if [[ "$choice" == "random" ]]; then
+    pic="$RANDOMPIC"
+  else
+    pic="$DIR/$choice"
+  fi
+
+  # Cambia el wallpaper
+  swww img "$pic" \
+    --transition-fps 30 \
+    --transition-type any \
+    --transition-duration 3
+}
+
+main
+

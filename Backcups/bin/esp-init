@@ -1,0 +1,4 @@
+
+ESP_IDF_DIR="$HOME/Repositories/esp-idf/export.sh"
+
+. "$ESP_IDF_DIR"

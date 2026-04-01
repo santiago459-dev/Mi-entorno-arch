@@ -1,0 +1,248 @@
+# Juan Santiago Andrade Tuiran
+
+
+def mostrar_menu():
+
+    print("╔════════════════════════════╗")
+    print("║        PLANES GIMNASIO     ║")
+    print("╠════════════════════════════╣")
+    print("║ 1 │ Plan 2 horas           ║")
+    print("║ 2 │ Plan pasadía           ║")
+    print("║ 0 │ Finalizar día          ║")
+    print("╚════════════════════════════╝")
+
+    opcion = int(input("Seleccione opción: "))
+
+    return [opcion]
+
+
+def mostrar_menu_pasadia():
+
+    print("╔════════════════════════════╗")
+    print("║      OPCIONES PASADÍA      ║")
+    print("╠════════════════════════════╣")
+    print("║ 1 │ Cardio                 ║")
+    print("║ 2 │ Pilates                ║")
+    print("║ 3 │ Cycling                ║")
+    print("║ 4 │ Spinning               ║")
+    print("║ 5 │ Sauna                  ║")
+    print("║ 6 │ Masaje                 ║")
+    print("║ 0 │ Terminar selección     ║")
+    print("╚════════════════════════════╝")
+
+    opcion = int(input("Seleccione opción: "))
+
+    return [opcion]
+
+
+def registrar_dos_horas():
+
+    paquetes = 1
+    pesas = 1
+    spinning = 1
+
+    return [paquetes, pesas, spinning]
+
+
+def registrar_pasadia():
+
+    cardio = 0
+    pilates = 0
+    cycling = 0
+    spinning = 0
+    sauna = 0
+    masaje = 0
+
+    contador = 0
+    continuar = 1
+
+    while contador < 4 and continuar == 1:
+
+        [opcion] = mostrar_menu_pasadia()
+
+        if opcion == 1:
+            cardio = cardio + 1
+            contador = contador + 1
+
+        elif opcion == 2:
+            pilates = pilates + 1
+            contador = contador + 1
+
+        elif opcion == 3:
+            cycling = cycling + 1
+            contador = contador + 1
+
+        elif opcion == 4:
+            spinning = spinning + 1
+            contador = contador + 1
+
+        elif opcion == 5:
+            sauna = sauna + 1
+            contador = contador + 1
+
+        elif opcion == 6:
+            masaje = masaje + 1
+            contador = contador + 1
+
+        elif opcion == 0:
+            continuar = 0
+
+        else:
+            print("Opción inválida")
+
+    return [cardio, pilates, cycling, spinning, sauna, masaje]
+
+
+def acumular(
+    td, tp, c, pi, cy, sp, pe, sa, ma, p, pe2, sp2, c2, pi2, cy2, sp3, sa2, ma2, tipo
+):
+
+    if tipo == 1:
+
+        td = td + p
+        pe = pe + pe2
+        sp = sp + sp2
+
+    elif tipo == 2:
+
+        tp = tp + 1
+        c = c + c2
+        pi = pi + pi2
+        cy = cy + cy2
+        sp = sp + sp3
+        sa = sa + sa2
+        ma = ma + ma2
+
+    return [td, tp, c, pi, cy, sp, pe, sa, ma]
+
+
+def mostrar_resultados(td, tp, c, pi, cy, sp, pe, sa, ma):
+
+    print("\n╔══════════════════════════════╗")
+    print("║        RESULTADOS DEL DÍA    ║")
+    print("╠══════════════════════════════╣")
+    print("║ Paquetes 2 horas:      ", td)
+    print("║ Paquetes pasadía:      ", tp)
+    print("║ Sesiones cardio:       ", c)
+    print("║ Sesiones pilates:      ", pi)
+    print("║ Sesiones cycling:      ", cy)
+    print("║ Sesiones spinning:     ", sp)
+    print("║ Horas pesas:           ", pe)
+    print("║ Sesiones sauna:        ", sa)
+    print("║ Masajes:               ", ma)
+    print("╚══════════════════════════════╝")
+
+
+def main():
+
+    total_dos_horas = 0
+    total_pasadia = 0
+
+    cardio = 0
+    pilates = 0
+    cycling = 0
+    spinning = 0
+    pesas = 0
+    sauna = 0
+    masaje = 0
+
+    continuar = 1
+
+    while continuar == 1:
+
+        [opcion] = mostrar_menu()
+
+        if opcion == 1:
+
+            [p, pe, sp] = registrar_dos_horas()
+
+            [
+                total_dos_horas,
+                total_pasadia,
+                cardio,
+                pilates,
+                cycling,
+                spinning,
+                pesas,
+                sauna,
+                masaje,
+            ] = acumular(
+                total_dos_horas,
+                total_pasadia,
+                cardio,
+                pilates,
+                cycling,
+                spinning,
+                pesas,
+                sauna,
+                masaje,
+                p,
+                pe,
+                sp,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+            )
+
+        elif opcion == 2:
+
+            [c, pi, cy, sp2, sa, ma] = registrar_pasadia()
+
+            [
+                total_dos_horas,
+                total_pasadia,
+                cardio,
+                pilates,
+                cycling,
+                spinning,
+                pesas,
+                sauna,
+                masaje,
+            ] = acumular(
+                total_dos_horas,
+                total_pasadia,
+                cardio,
+                pilates,
+                cycling,
+                spinning,
+                pesas,
+                sauna,
+                masaje,
+                0,
+                0,
+                0,
+                c,
+                pi,
+                cy,
+                sp2,
+                sa,
+                ma,
+                2,
+            )
+
+        elif opcion == 0:
+
+            continuar = 0
+
+        else:
+
+            print("Opción inválida")
+
+    mostrar_resultados(
+        total_dos_horas,
+        total_pasadia,
+        cardio,
+        pilates,
+        cycling,
+        spinning,
+        pesas,
+        sauna,
+        masaje,
+    )
+
+
+main()

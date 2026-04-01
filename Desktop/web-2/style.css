@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+:root {
+  --n50: #fafafa;
+  --n100: #f5f5f5;
+  --n200: #e5e5e5;
+  --n300: #d4d4d4;
+  --n400: #a3a3a3;
+  --n500: #737373;
+  --n600: #525252;
+  --n700: #404040;
+  --n800: #262626;
+  --n900: #171717;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Geist', sans-serif;
+  line-height: 1.7;
+  color: var(--n800);
+  background-color: var(--n100);
+}
+
+header {
+  background-color: var(--n900);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: var(--n50);
+}
+
+.subtitulo {
+  color: var(--n400);
+  margin-top: 0.5rem;
+}
+
+nav {
+  background-color: var(--n200);
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid var(--n300);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+nav a {
+  display: block;
+  padding: 10px 16px;
+  color: var(--n600);
+  position: relative;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--n800);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--n900);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--n300);
+  padding-bottom: 0.3rem;
+  color: var(--n900);
+}
+
+p {
+  color: var(--n600);
+  margin-bottom: 1rem;
+}
+
+blockquote {
+  background-color: var(--n200);
+  border-left: 4px solid var(--n500);
+  padding: 1rem;
+  margin: 1.5rem 0;
+  color: var(--n800);
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--n600);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+footer {
+  background-color: var(--n900);
+  padding: 2rem;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.footer-content .nombre {
+  color: var(--n50);
+  font-weight: 600;
+}
+
+.footer-content .detalle {
+  color: var(--n400);
+}
+
+.footer-content .tiempo {
+  color: var(--n500);
+  font-size: 0.85rem;
+}
+
+#encabezado {
+  border-bottom: 1px solid var(--n700);
+}

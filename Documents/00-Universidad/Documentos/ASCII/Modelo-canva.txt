@@ -1,0 +1,26 @@
+
+┌──────────────────────────┬──────────────────────────┬──────────────────────────────┬──────────────────────────┬──────────────────────────┐
+│       SOCIOS CLAVE       │    ACTIVIDADES CLAVE     │     PROPUESTA DE VALOR       │   RELACIONES CLIENTES    │   SEGMENTOS DE MERCADO   │
+│                          │                          │                              │                          │                          │
+│ ¿Qué colaboradores son   │ ¿Qué actividades debemos │ ¿Qué problema de nuestros    │ ¿Cómo nos comunicamos    │ ¿Quiénes son nuestros    │
+│ esenciales para que      │ realizar para lanzar     │ clientes ayudamos a          │ con nuestros clientes?   │ clientes? ¿Qué segmentos │
+│ nuestro proyecto tenga   │ nuestro modelo de        │ solucionar?                  │                          │ hay? ¿Cuáles son sus     │
+│ éxito?                   │ negocio?                 │ ¿Cómo satisfacemos sus       │                          │ necesidades?             │
+│                          │                          │ necesidades?                 │                          │                          │
+│                          │                          │ ¿Por qué nos eligen frente   │                          │                          │
+│                          │                          │ a otros competidores?        │                          │                          │
+├──────────────────────────┼──────────────────────────┼──────────────────────────────┼──────────────────────────┼──────────────────────────┤
+│      RECURSOS CLAVE      │           CANALES        │        FUENTES DE INGRESOS                              │
+│                          │                          │                                                         │
+│ ¿Qué recursos (humanos,  │ ¿Cómo llega el producto  │ ¿De dónde proceden nuestros ingresos?                   │
+│ materiales, técnicos,    │ a nuestros clientes?     │ ¿Qué precios tienen nuestros productos?                 │
+│ etc.) necesitamos para   │                          │                                                         │
+│ llevar a cabo nuestro    │                          │                                                         │
+│ modelo de negocio?       │                          │                                                         │
+├───────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│                                              ESTRUCTURA DE COSTES                                             │
+│                                                                                                               │
+│ ¿Cuáles son los costes de nuestro modelo de negocio? ¿A cuánto ascienden?                                     │
+│                                                                                                               │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+

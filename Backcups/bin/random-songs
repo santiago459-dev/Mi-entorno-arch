@@ -1,0 +1,55 @@
+#! /bin/bash
+
+declare -r path_themes="Music/cancionesuwu/"
+declare -a playlist=()
+declare -i playlist_length=0
+
+mount_my_direcotry_songs() {
+  if [ -z "$(ls -A "Music/cancionesuwu/" 2>/dev/null)" ];then
+    sudo mount /dev/sda5 Music/
+  fi
+}
+
+select_playlist_length() {
+  if [ -z "$1" ]; then
+    echo "Numero de canciones:"
+    read playlist_length
+    clear
+  else
+    playlist_length=$1
+    clear
+  fi
+}
+
+build_playlist() {
+  readarray -t songs_selected < <(find "$path_themes" -type f | shuf -n $playlist_length)
+
+  for song in "${songs_selected[@]}"; do
+    playlist+=("$song")
+  done
+}
+
+render_playlist() {
+  for song in "${playlist[@]}"; do
+    trimmed="${song#$path_themes}"
+    echo "- $trimmed"
+  done
+}
+
+select_video_output() {
+  if [ "$1" = "no-view" ]; then
+    cvlc --no-video "${playlist[@]}" 2>/dev/null
+  elif [ "$1" = "cava" ]; then
+    cvlc --intf dummy "${playlist[@]}" 2>/dev/null &
+    cava 
+  else
+    mplayer -really-quiet -fixed-vo "${playlist[@]}" 2>/dev/null
+    # cvlc --intf dummy "${playlist[@]}" 2>/dev/null
+  fi
+}
+
+mount_my_direcotry_songs
+select_playlist_length $1
+build_playlist
+render_playlist
+select_video_output $2
